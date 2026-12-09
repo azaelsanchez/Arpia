@@ -7,7 +7,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Bebas Neue', 'cursive'],
+        gothic: ['Pirata One', 'serif'],
       },
       colors: {
         gold: {

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pirata+One&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -25,32 +25,21 @@ body {
   width: 100%;
 }
 
-/* ── Flip Card ─────────────────────────────────────────────────────────────── */
-.flip-card {
-  perspective: 1000px;
+/* ── Aparición suave (cambio de ficha en Artistas) ───────────────────────── */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.animate-aparecer {
+  animation: aparecer 0.45s ease-out both;
 }
 
-.flip-card-inner {
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
-  position: relative;
-  width: 100%;
-  height: 100%;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-aparecer { animation: none; }
 }
 
-.flip-card-inner.flipped {
-  transform: rotateY(180deg);
+/* Las secciones quedan por debajo de la barra fija al saltar con los enlaces */
+section[id] {
+  scroll-margin-top: 72px;
 }
-
-.flip-card-front,
-.flip-card-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  position: absolute;
-  inset: 0;
-}
-
-.flip-card-back {
-  transform: rotateY(180deg);
-}
-

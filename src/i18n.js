@@ -5,9 +5,18 @@ export const translations = {
       artistas: 'Artistas',
       trabajos: 'Trabajos',
       contacto: 'Contacto',
+      cta: 'Pide tu cita',
+    },
+    hero: {
+      titulo: 'Estudio de tatuajes, láser y piercing',
+      lugar: 'Benimaclet · Valencia',
+      btnCita: 'Pide tu cita',
+      btnEquipo: 'Conoce al equipo',
+      verFicha: 'Ver ficha',
     },
     quienes: {
       tag: 'El estudio',
+      cita: 'Un estudio al que llamar hogar',
       titulo: 'Quiénes somos',
       p1: '<b>Arpía Tattoo</b> nace de la necesidad de crear un estudio de tatuajes al que poder llamar hogar. Un espacio en el que el arte y la creatividad se encuentran en la comodidad de estar en casa. Un lugar en el que sentirse seguros, inspirados y en calma, donde cada idea pueda desarrollarse sin prisas ni presiones externas.',
       p2: 'Este proyecto no surge de una estructura empresarial al uso, sino de la unión de varias personas que comparten una misma forma de entender el tatuaje y la vida. Creemos que el mejor trabajo nace cuando el ambiente es honesto, tranquilo y libre de tensiones, y eso es precisamente lo que hemos querido construir.',
@@ -18,6 +27,7 @@ export const translations = {
       tag: 'El equipo',
       titulo: 'Nuestros artistas',
       subtitulo: 'Cada artista aporta su visión única. Encuentra el estilo que mejor conecta contigo.',
+      pedirCita: 'Pide cita',
     },
     trabajos: {
       tag: 'Portfolio',
@@ -32,6 +42,8 @@ export const translations = {
       whatsappTitle: 'Escríbenos por WhatsApp',
       whatsappDesc: 'La forma más rápida de contactarnos. Te responderemos lo antes posible para hablar de tu proyecto.',
       whatsappBtn: 'Abrir WhatsApp',
+      mapaVer: 'Ver mapa',
+      mapaAviso: 'Al cargarlo, Google Maps puede instalar sus propias cookies.',
       horario: 'Horario',
       ubicacion: 'Ubicación',
       horarios: [
@@ -42,6 +54,17 @@ export const translations = {
     },
     footer: {
       derechos: 'Todos los derechos reservados.',
+      lema: 'Estudio de tatuajes, eliminación láser y piercing en Benimaclet. Trabajamos con cita previa.',
+      navegacion: 'Navegación',
+      estudio: 'El estudio',
+      legal: {
+        titulo: 'Información legal',
+        aviso: 'Aviso legal',
+        privacidad: 'Privacidad',
+        cookies: 'Cookies',
+        cerrar: 'Cerrar',
+        soloEs: '',
+      },
     },
   },
   en: {
@@ -50,9 +73,18 @@ export const translations = {
       artistas: 'Artists',
       trabajos: 'Works',
       contacto: 'Contact',
+      cta: 'Book now',
+    },
+    hero: {
+      titulo: 'Tattoo, laser removal & piercing studio',
+      lugar: 'Benimaclet · Valencia',
+      btnCita: 'Book an appointment',
+      btnEquipo: 'Meet the team',
+      verFicha: 'View profile',
     },
     quienes: {
       tag: 'The studio',
+      cita: 'A studio to call home',
       titulo: 'About us',
       p1: '<b>Arpía Tattoo</b> was born out of the need to create a tattoo studio we could truly call home. A space where art and creativity meet the comfort of feeling at ease. A place to feel safe, inspired and calm, where every idea can take shape without rush or outside pressure.',
       p2: 'This project did not come from a conventional business structure, but from a group of people who share the same way of understanding tattooing and life. We believe the best work comes when the environment is honest, relaxed and free from tension — and that is exactly what we set out to build.',
@@ -63,6 +95,7 @@ export const translations = {
       tag: 'The team',
       titulo: 'Our artists',
       subtitulo: 'Each artist brings their unique vision. Find the style that connects with you.',
+      pedirCita: 'Book now',
     },
     trabajos: {
       tag: 'Portfolio',
@@ -77,6 +110,8 @@ export const translations = {
       whatsappTitle: 'Message us on WhatsApp',
       whatsappDesc: 'The fastest way to reach us. We\'ll get back to you as soon as possible to talk about your project.',
       whatsappBtn: 'Open WhatsApp',
+      mapaVer: 'Show map',
+      mapaAviso: 'When loaded, Google Maps may set its own cookies.',
       horario: 'Opening hours',
       ubicacion: 'Location',
       horarios: [
@@ -87,6 +122,17 @@ export const translations = {
     },
     footer: {
       derechos: 'All rights reserved.',
+      lema: 'Tattoo, laser removal and piercing studio in Benimaclet. By appointment only.',
+      navegacion: 'Navigation',
+      estudio: 'The studio',
+      legal: {
+        titulo: 'Legal information',
+        aviso: 'Legal notice',
+        privacidad: 'Privacy',
+        cookies: 'Cookies',
+        cerrar: 'Close',
+        soloEs: 'This legal information is published in Spanish, as required by Spanish law.',
+      },
     },
   },
 }

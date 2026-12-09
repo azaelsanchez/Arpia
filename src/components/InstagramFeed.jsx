@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { Instagram, X, ChevronLeft, ChevronRight, ExternalLink, Play, ZoomIn } from 'lucide-react'
 import { useLang } from '../LanguageContext'
+import SectionHeader from './SectionHeader'
 
 const INSTAGRAM_USERNAME = 'arpiatattoo'
 
@@ -56,7 +57,7 @@ function Lightbox({ posts, index, onClose, onPrev, onNext }) {
         {/* Botón cerrar */}
         <button
           onClick={onClose}
-          className="absolute -top-10 right-0 text-gray-400 hover:text-white transition-colors"
+          className="absolute -top-10 right-0 text-neutral-400 hover:text-white transition-colors"
           aria-label="Cerrar"
         >
           <X size={28} />
@@ -82,7 +83,7 @@ function Lightbox({ posts, index, onClose, onPrev, onNext }) {
 
         {/* Caption + link Instagram */}
         {post.caption && post.caption !== 'Trabajo del estudio' && (
-          <p className="mt-4 text-gray-400 text-sm text-center max-w-lg line-clamp-3 px-2">
+          <p className="mt-4 text-neutral-400 text-sm text-center max-w-lg line-clamp-3 px-2">
             {post.caption}
           </p>
         )}
@@ -100,7 +101,7 @@ function Lightbox({ posts, index, onClose, onPrev, onNext }) {
         )}
 
         {/* Contador */}
-        <p className="mt-3 text-gray-600 text-xs">
+        <p className="mt-3 text-neutral-600 text-xs">
           {index + 1} / {posts.length}
         </p>
       </div>
@@ -108,14 +109,14 @@ function Lightbox({ posts, index, onClose, onPrev, onNext }) {
       {/* Flechas de navegación */}
       <button
         onClick={(e) => { e.stopPropagation(); onPrev() }}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors disabled:opacity-20"
+        className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white transition-colors disabled:opacity-20"
         aria-label="Anterior"
       >
         <ChevronLeft size={40} />
       </button>
       <button
         onClick={(e) => { e.stopPropagation(); onNext() }}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white transition-colors"
         aria-label="Siguiente"
       >
         <ChevronRight size={40} />
@@ -149,46 +150,27 @@ export default function InstagramFeed() {
     <section id="trabajos" className="py-24 bg-[#0d0d0d]">
       <div className="max-w-6xl mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <span className="block h-px w-16 bg-[#b91c1c]" />
-            <span className="text-[#b91c1c] text-xs tracking-[0.4em] uppercase">{t.trabajos.tag}</span>
-            <span className="block h-px w-16 bg-[#b91c1c]" />
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-7xl text-white tracking-wider mb-4">
-            {t.trabajos.titulo}
-          </h2>
-          <a
-            href={`https://instagram.com/${INSTAGRAM_USERNAME}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[#b91c1c] hover:underline text-sm tracking-widest uppercase"
-          >
-            <Instagram size={16} />
-            @{INSTAGRAM_USERNAME}
-          </a>
-        </div>
+        <SectionHeader tag={t.trabajos.tag} titulo={t.trabajos.titulo} />
 
-
-        {/* Grid */}
+        {/* Rejilla separada por líneas finas; al pasar el ratón se apagan las demás fotos (sin quitarles el color) */}
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 border border-white/10">
             {Array.from({ length: 9 }).map((_, i) => (
-              <div key={i} className="aspect-square bg-[#1a1a1a] animate-pulse" />
+              <div key={i} className="aspect-square bg-[#141414] animate-pulse" />
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+          <div className="group/grid grid grid-cols-2 md:grid-cols-3 gap-px bg-white/10 border border-white/10">
             {posts.map((post, i) => (
               <button
                 key={post.id}
                 onClick={() => openLightbox(i)}
-                className="group relative aspect-square overflow-hidden bg-[#1a1a1a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c]"
+                className="group relative aspect-square overflow-hidden bg-[#0d0d0d] transition-opacity duration-500 md:group-hover/grid:opacity-40 md:hover:!opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b91c1c]"
               >
                 <img
                   src={post.media_type === 'VIDEO' ? post.thumbnail_url : post.media_url}
                   alt={post.caption || 'Trabajo de tatuaje'}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
                   loading="lazy"
                 />
                 {post.media_type === 'VIDEO' && (
@@ -198,11 +180,8 @@ export default function InstagramFeed() {
                     </div>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-end justify-end p-3">
-                  <ZoomIn
-                    size={22}
-                    className="text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-3">
+                  <ZoomIn size={20} className="text-white" />
                 </div>
               </button>
             ))}
@@ -210,12 +189,12 @@ export default function InstagramFeed() {
         )}
 
         {/* Ver más en Instagram */}
-        <div className="text-center mt-10">
+        <div className="text-center mt-12">
           <a
             href={`https://instagram.com/${INSTAGRAM_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 border border-[#b91c1c] text-[#b91c1c] font-semibold tracking-widest uppercase text-sm hover:bg-[#b91c1c]/10 hover:scale-105 hover:shadow-lg hover:shadow-[#b91c1c]/30 transition-all duration-200"
+            className="inline-flex items-center gap-2 px-8 py-4 border border-white/20 text-white font-semibold tracking-[0.25em] uppercase text-xs hover:border-[#b91c1c] hover:text-[#ef4444] transition-colors duration-200"
           >
             <Instagram size={16} />
             {t.trabajos.verMas}
