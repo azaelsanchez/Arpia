@@ -6,6 +6,11 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   globalIgnores(['dist']),
+  // Funciones de Cloudflare Pages (se ejecutan en el servidor, no en el navegador)
+  {
+    files: ['functions/**/*.js'],
+    languageOptions: { globals: globals.serviceworker },
+  },
   {
     files: ['**/*.{js,jsx}'],
     extends: [

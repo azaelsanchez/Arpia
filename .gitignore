@@ -29,3 +29,6 @@ dist-ssr
 *.sw?
 
 INSTAGRAM_SETUP.txt
+
+# Variables locales de Cloudflare (wrangler pages dev)
+.dev.vars
